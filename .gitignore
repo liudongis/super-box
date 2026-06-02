@@ -1,0 +1,55 @@
+# ==========================================
+#         Super Toolbox Git Ignore
+# ==========================================
+
+# 1. Java / Maven ignores
+backend/target/
+target/
+*.class
+*.jar
+*.war
+*.ear
+
+# 2. IntelliJ IDEA / Eclipse / VS Code ignores
+.idea/
+*.iml
+*.iws
+*.ipr
+out/
+.classpath
+.project
+.settings/
+.vscode/
+*.code-workspace
+
+# 3. Python files (in case Python is used for scripts)
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.venv/
+venv/
+env/
+
+# 4. Node.js files (in case npm modules are added)
+node_modules/
+.npm
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# 5. OS & Log files
+Thumbs.db
+db.properties
+desktop.ini
+*.log
+logs/
+.DS_Store
+
+# 6. Temp & Backup files
+*.tmp
+*.bak
+*~
+.temp/
+.tmp/

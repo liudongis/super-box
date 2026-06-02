@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="index, follow">
+    
+    <!-- Isolated SEO TDK (Critical for indexing this specific tool) -->
+    <title>演示工具 - 极简独立在线计算与API测试样例 - 超级工具箱</title>
+    <meta name="description" content="本页面为超级工具箱的子工具模板页，展示如何在不影响父项目的前提下，物理隔离开发一个独立的客户端工具，并与后端服务API进行异步通信。">
+    <meta name="keywords" content="独立工具开发,工具模板,在线开发测试,超级工具箱子包">
+    
+    <!-- Link to tool's own style (Fully isolated) and imports base typography -->
+    <link rel="stylesheet" href="../../css/style.css"> <!-- Import global layout base if needed -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Back to Dashboard Header -->
+    <header>
+        <div class="container header-container">
+            <a href="../../index.html" class="logo" id="back-home-logo">
+                <span class="logo-icon">⬅️</span> 返回大厅
+            </a>
+            <div class="breadcrumb" style="color: hsl(var(--text-muted)); font-size: 0.9rem;">
+                <a href="../../index.html" style="color: inherit; text-decoration: none;">首页</a> 
+                &gt; <span style="color: hsl(var(--text-primary));">演示工具</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Workspace -->
+    <main class="container workspace-container">
+        
+        <!-- Tool Title Card -->
+        <section class="tool-intro" aria-labelledby="tool-title">
+            <h1 id="tool-title">🛠️ 模板演示工具</h1>
+            <p>这个工具是物理隔离的子文件夹模块，互不引用。它可以进行纯浏览器端的计算，也可以一键联调后端服务。</p>
+        </section>
+
+        <!-- Tool Layout Grid -->
+        <div class="workspace-grid">
+            
+            <!-- Left Side: Local Action (Pure Frontend) -->
+            <div class="workspace-card" id="card-local-action">
+                <h2>1. 本地逻辑测试 (纯前端)</h2>
+                <p class="section-desc">完全运行在浏览器中，不经过网络，数据100%保密。</p>
+                
+                <div class="form-group">
+                    <label for="input-text">输入一段文本：</label>
+                    <textarea id="input-text" class="custom-textarea" placeholder="在此输入文字，右侧会实时统计字数与大写转换..."></textarea>
+                </div>
+                
+                <div class="actions">
+                    <button type="button" class="btn btn-primary" id="btn-uppercase">转为大写</button>
+                    <button type="button" class="btn btn-outline" id="btn-clear">清空内容</button>
+                </div>
+            </div>
+
+            <!-- Right Side: Live Results -->
+            <div class="workspace-card" id="card-local-results">
+                <h2>转换与统计结果</h2>
+                <div class="stats-row">
+                    <div class="stat-box">
+                        <span class="stat-val" id="stat-chars">0</span>
+                        <span class="stat-label">字符数</span>
+                    </div>
+                    <div class="stat-box">
+                        <span class="stat-val" id="stat-words">0</span>
+                        <span class="stat-label">单词数</span>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="output-text">处理后输出：</label>
+                    <textarea id="output-text" class="custom-textarea readonly-textarea" readonly placeholder="等待输入并转换..."></textarea>
+                </div>
+            </div>
+
+            <!-- Full Width Bottom Card: Backend API Test -->
+            <div class="workspace-card full-width" id="card-backend-action">
+                <h2>2. 后端服务联调 (API)</h2>
+                <p class="section-desc">点击下方按钮与独立的后端 API (`/api/hello`) 通信，以验证跨域配置与后端可用性。</p>
+                
+                <div class="api-test-area">
+                    <div class="form-group inline-group">
+                        <input type="text" id="api-param" class="custom-input" placeholder="输入参数，如您的名字..." value="Antigravity">
+                        <button type="button" class="btn btn-accent" id="btn-api-test">
+                            <span class="btn-spinner" id="api-spinner"></span> 联调后端接口
+                        </button>
+                    </div>
+                    
+                    <div class="api-response-wrapper">
+                        <label>后端响应返回：</label>
+                        <pre id="api-response-output" class="api-response-code">等待点击“联调后端接口”按钮测试...</pre>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+    </main>
+
+    <!-- Isolated Footer -->
+    <footer>
+        <div class="container footer-content">
+            <p>© 2026 演示工具 - 超级工具箱隔离子模块.</p>
+            <p>该子模块独立打包，互不依赖，为 SEO 完美赋能。</p>
+        </div>
+    </footer>
+
+    <!-- Isolated Script -->
+    <script src="script.js"></script>
+</body>
+</html>
