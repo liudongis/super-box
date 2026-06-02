@@ -5,33 +5,33 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="robots" content="index, follow">
     
-    <!-- SEO Optimization Meta Tags (TDK) -->
-    <title>超级工具箱 (Super Toolbox) - 极简、高效的一站式开发者与办公在线工具集</title>
-    <meta name="description" content="超级工具箱提供一系列完全免费、安全、零缓存的在线开发者工具。包含JSON格式化、文本比对、正则表达式测试、图片压缩、哈希计算等高频工具，物理隔离，极速秒开。">
-    <meta name="keywords" content="在线工具箱,开发者工具,JSON格式化,正则测试,图片压缩,加密解密,免费在线工具,超级工具箱">
+    <!-- SEO Optimization Meta Tags (TDK for B2C Audience) -->
+    <title>超级工具箱 (Super Toolbox) - 干净、安全、好用的在线生活与办公工具箱</title>
+    <meta name="description" content="超级工具箱提供一系列免费、好用、免下载的在线办公与日常生活工具。包含字数统计、图片压缩、文本比对、排版整理、密码计算等，无广告、免登录、保护隐私安全。">
+    <meta name="keywords" content="在线工具箱,免费工具,图片压缩,字数统计,文本比对,密码生成,日常办公工具,超级工具箱">
     <link rel="canonical" href="https://super-box.com/">
     
-    <!-- Open Graph (for rich card previews in social sharing) -->
-    <meta property="og:title" content="超级工具箱 - 极简、高效的一站式在线工具集">
-    <meta property="og:description" content="超级工具箱提供一系列完全免费、安全、零缓存的在线开发者工具，包含JSON格式化、正则测试等。">
+    <!-- Open Graph -->
+    <meta property="og:title" content="超级工具箱 - 简单、好用、即开即用的在线工具箱">
+    <meta property="og:description" content="超级工具箱提供一系列免费、好用、不收费的在线生活与办公工具，保护隐私，即开即用。">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://super-box.com/">
     
     <!-- Custom Style Links -->
     <link rel="stylesheet" href="css/style.css">
     
-    <!-- Icon Font (FontAwesome style SVG elements used inline for zero request latency) -->
+    <!-- Icon Font -->
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🛠️</text></svg>">
 
-    <!-- Schema.org JSON-LD Structured Data for Google Rich Snippets -->
+    <!-- Schema.org JSON-LD for Google Rich Snippets -->
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
       "@type": "WebApplication",
       "name": "超级工具箱 (Super Toolbox)",
       "url": "https://super-box.com/",
-      "description": "极简、高效的一站式开发者与办公在线工具集，物理隔离，极速秒开。",
-      "applicationCategory": "DeveloperApplication",
+      "description": "干净、安全、好用的在线生活与办公工具箱，免登录，无广告。",
+      "applicationCategory": "UtilitiesApplication",
       "operatingSystem": "All"
     }
     </script>
@@ -54,24 +54,24 @@
     <!-- Main Content Area -->
     <main class="container">
         
-        <!-- Hero Spotlight Banner -->
+        <!-- Hero Spotlight Banner (Consumer Friendly) -->
         <section class="hero" aria-labelledby="hero-title">
-            <h1 id="hero-title">干净、安全、即开即用的在线开发者工具箱</h1>
-            <p>100% 浏览器本地运行，不上传您的任何数据。无广告，免登录，专为高效开发而生。</p>
+            <h1 id="hero-title">简单、好用、即开即用的在线工具箱</h1>
+            <p>专为日常办公、学习与生活设计。无广告，免登录，数据绝不上传，100% 保护您的隐私。</p>
             
-            <!-- SEO-friendly Search Input -->
+            <!-- Search Input -->
             <div class="search-wrapper">
                 <span class="search-icon">🔍</span>
-                <input type="search" id="search-input" class="search-input" placeholder="输入工具名称、拼音或关键词查找... (按 / 聚焦)" aria-label="搜索工具">
+                <input type="search" id="search-input" class="search-input" placeholder="输入工具名称、拼音或功能关键词搜索... (按 / 快捷聚焦)" aria-label="搜索工具">
             </div>
             
             <!-- Quick Category Tags -->
             <div class="categories" aria-label="工具分类">
                 <button type="button" class="category-btn active" data-category="all">全部工具</button>
-                <button type="button" class="category-btn" data-category="dev">开发转换</button>
-                <button type="button" class="category-btn" data-category="text">文本处理</button>
-                <button type="button" class="category-btn" data-category="image">图像设计</button>
-                <button type="button" class="category-btn" data-category="network">网络与安全</button>
+                <button type="button" class="category-btn" data-category="dev">常用转换</button>
+                <button type="button" class="category-btn" data-category="text">文本办公</button>
+                <button type="button" class="category-btn" data-category="image">图片工具</button>
+                <button type="button" class="category-btn" data-category="network">日常实用</button>
             </div>
         </section>
 
@@ -79,52 +79,52 @@
         <section class="tools-section" aria-label="工具列表">
             <div class="tools-grid">
                 
-                <!-- Demo Tool (物理隔离的子包示例) -->
-                <a href="tools/demo-tool/index.html" class="tool-card" data-category="dev" id="card-demo-tool">
-                    <div class="tool-icon-wrapper">🚀</div>
-                    <h3>新建工具脚手架演示</h3>
-                    <p>新手开发接入样例。展示如何进行纯前端离线运算，以及如何一键与 Java Spring Boot 后端接口通信联调。</p>
-                    <span class="tool-tag">开发转换</span>
+                <!-- Demo Tool -->
+                <a href="tools/demo-tool/index.html" class="tool-card" data-category="text" id="card-demo-tool">
+                    <div class="tool-icon-wrapper">📝</div>
+                    <h3>字数统计与大小写转换</h3>
+                    <p>办公写作与文案校对小助手。实时统计中英文字数、单词数，一键实现英文大小写快速转换。</p>
+                    <span class="tool-tag">文本办公</span>
                 </a>
 
-                <!-- JSON Formatter Tool (规划占位卡片，便于爬虫做链接准备) -->
+                <!-- JSON Formatter Tool -->
                 <a href="tools/json-format/index.html" class="tool-card" data-category="dev" id="card-json-format">
-                    <div class="tool-icon-wrapper">{"}"}</div>
-                    <h3>JSON 格式化与解析</h3>
-                    <p>快速对 JSON 数据进行美化、压缩、转义及层级化可视化展示，自动校验语法错误。</p>
-                    <span class="tool-tag">开发转换</span>
+                    <div class="tool-icon-wrapper">📊</div>
+                    <h3>排版整理与格式校验</h3>
+                    <p>帮您把零乱、难读的复杂数据排版得井井有条，自动找出格式错误，方便阅读、复制与保存。</p>
+                    <span class="tool-tag">常用转换</span>
                 </a>
 
                 <!-- Regex Tester Tool -->
-                <a href="tools/regex-tester/index.html" class="tool-card" data-category="dev" id="card-regex-tester">
-                    <div class="tool-icon-wrapper">.*</div>
-                    <h3>正则表达式测试器</h3>
-                    <p>实时匹配测试正则表达式，支持匹配项高亮、常用规则速查表及分组结果深度解析。</p>
-                    <span class="tool-tag">开发转换</span>
+                <a href="tools/regex-tester/index.html" class="tool-card" data-category="text" id="card-regex-tester">
+                    <div class="tool-icon-wrapper">🔍</div>
+                    <h3>特定文本智能筛选</h3>
+                    <p>输入匹配规则，快速在密密麻麻的大段文字中，瞬间筛选提取出电话号码、电子邮箱等关键内容。</p>
+                    <span class="tool-tag">文本办公</span>
                 </a>
 
                 <!-- Text Diff Tool -->
                 <a href="tools/text-diff/index.html" class="tool-card" data-category="text" id="card-text-diff">
-                    <div class="tool-icon-wrapper">📝</div>
-                    <h3>在线文本比对</h3>
-                    <p>多行文本逐字/逐词/逐行精准比对，采用高对比度红绿高亮标明增删改变动，极速识别差异。</p>
-                    <span class="tool-tag">文本处理</span>
+                    <div class="tool-icon-wrapper">⚖️</div>
+                    <h3>文章内容两两比对</h3>
+                    <p>把两份文档放在一起进行快速对照，一眼找出它们之间的一字一句差异，并用显眼的红绿色标明。</p>
+                    <span class="tool-tag">文本办公</span>
                 </a>
 
                 <!-- Image Compress Tool -->
                 <a href="tools/image-compress/index.html" class="tool-card" data-category="image" id="card-image-compress">
                     <div class="tool-icon-wrapper">🖼️</div>
-                    <h3>无损图片压缩</h3>
-                    <p>完全运行于浏览器本地 (Client-Side) 的图片大小压缩工具，保护隐私，支持多格式批量处理。</p>
-                    <span class="tool-tag">图像设计</span>
+                    <h3>免费图片无损压缩</h3>
+                    <p>一键大幅减小图片文件大小，不损画质。手机上传照片、考试网页报名、日常发图必用。</p>
+                    <span class="tool-tag">图片工具</span>
                 </a>
 
                 <!-- Crypto Tool -->
                 <a href="tools/crypto-hash/index.html" class="tool-card" data-category="network" id="card-crypto-hash">
                     <div class="tool-icon-wrapper">🔒</div>
-                    <h3>哈希与加解密中心</h3>
-                    <p>提供 MD5, SHA-256 哈希计算，以及 AES, DES, Base64 等对称/非对称式编码与解密工具。</p>
-                    <span class="tool-tag">网络与安全</span>
+                    <h3>密码生成与数据加密</h3>
+                    <p>提供安全好用的文本加密、防偷看编码和哈希校验，防止信息泄露，全方位保障您的隐私安全。</p>
+                    <span class="tool-tag">日常实用</span>
                 </a>
                 
             </div>
@@ -136,7 +136,7 @@
     <footer>
         <div class="container footer-content">
             <p>© 2026 超级工具箱 (Super Toolbox). 保留所有权利。</p>
-            <p>本站工具完全运行于客户端本地，不保存任何用户输入数据，确保隐私安全。</p>
+            <p>本站工具完全运行于您的电脑浏览器本地，不保存任何用户输入数据，确保隐私安全。</p>
             <p style="font-size: 0.8rem; margin-top: 1rem;">
                 <a href="sitemap.xml" style="color: hsl(var(--text-muted)); text-decoration: none; border-bottom: 1px dashed;" target="_blank">网站地图 (Sitemap)</a>
             </p>

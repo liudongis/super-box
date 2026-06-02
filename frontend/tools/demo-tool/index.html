@@ -5,13 +5,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="robots" content="index, follow">
     
-    <!-- Isolated SEO TDK (Critical for indexing this specific tool) -->
-    <title>演示工具 - 极简独立在线计算与API测试样例 - 超级工具箱</title>
-    <meta name="description" content="本页面为超级工具箱的子工具模板页，展示如何在不影响父项目的前提下，物理隔离开发一个独立的客户端工具，并与后端服务API进行异步通信。">
-    <meta name="keywords" content="独立工具开发,工具模板,在线开发测试,超级工具箱子包">
+    <!-- Isolated SEO TDK (B2C Audience oriented) -->
+    <title>字数统计与英文大小写转换工具 - 免费在线办公校对小助手 - 超级工具箱</title>
+    <meta name="description" content="字数统计工具提供免费、安全的中英文文字字数统计与单词统计，并支持一键英文大小写字母快速转换。100%本地运行，不上传任何文字，数据绝对保密。">
+    <meta name="keywords" content="字数统计,在线字数计算,大小写转换,文案校对,免费办公工具">
     
     <!-- Link to tool's own style (Fully isolated) and imports base typography -->
-    <link rel="stylesheet" href="../../css/style.css"> <!-- Import global layout base if needed -->
+    <link rel="stylesheet" href="../../css/style.css">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -20,11 +20,11 @@
     <header>
         <div class="container header-container">
             <a href="../../index.html" class="logo" id="back-home-logo">
-                <span class="logo-icon">⬅️</span> 返回大厅
+                <span class="logo-icon">⬅️</span> 返回主页
             </a>
             <div class="breadcrumb" style="color: hsl(var(--text-muted)); font-size: 0.9rem;">
                 <a href="../../index.html" style="color: inherit; text-decoration: none;">首页</a> 
-                &gt; <span style="color: hsl(var(--text-primary));">演示工具</span>
+                &gt; <span style="color: hsl(var(--text-primary));">字数统计与大小写转换</span>
             </div>
         </div>
     </header>
@@ -34,8 +34,8 @@
         
         <!-- Tool Title Card -->
         <section class="tool-intro" aria-labelledby="tool-title">
-            <h1 id="tool-title">🛠️ 模板演示工具</h1>
-            <p>这个工具是物理隔离的子文件夹模块，互不引用。它可以进行纯浏览器端的计算，也可以一键联调后端服务。</p>
+            <h1 id="tool-title">📝 字数统计与大小写转换</h1>
+            <p>这是一个完全在您本地浏览器中运行的写作小助手。您输入或粘贴的内容仅保存在您的这台电脑上，绝不会被上传，防泄密更安心。</p>
         </section>
 
         <!-- Tool Layout Grid -->
@@ -43,56 +43,56 @@
             
             <!-- Left Side: Local Action (Pure Frontend) -->
             <div class="workspace-card" id="card-local-action">
-                <h2>1. 本地逻辑测试 (纯前端)</h2>
-                <p class="section-desc">完全运行在浏览器中，不经过网络，数据100%保密。</p>
+                <h2>文字输入区域</h2>
+                <p class="section-desc">请在此处输入或粘贴您要统计、转换的文章段落。</p>
                 
                 <div class="form-group">
-                    <label for="input-text">输入一段文本：</label>
-                    <textarea id="input-text" class="custom-textarea" placeholder="在此输入文字，右侧会实时统计字数与大写转换..."></textarea>
+                    <label for="input-text">您的输入文字：</label>
+                    <textarea id="input-text" class="custom-textarea" placeholder="在此输入或粘贴文字，右侧会实时统计字数与单词数..."></textarea>
                 </div>
                 
                 <div class="actions">
-                    <button type="button" class="btn btn-primary" id="btn-uppercase">转为大写</button>
-                    <button type="button" class="btn btn-outline" id="btn-clear">清空内容</button>
+                    <button type="button" class="btn btn-primary" id="btn-uppercase">英文字母转大写</button>
+                    <button type="button" class="btn btn-outline" id="btn-clear">清空全部文字</button>
                 </div>
             </div>
 
             <!-- Right Side: Live Results -->
             <div class="workspace-card" id="card-local-results">
-                <h2>转换与统计结果</h2>
+                <h2>实时统计与处理结果</h2>
                 <div class="stats-row">
                     <div class="stat-box">
                         <span class="stat-val" id="stat-chars">0</span>
-                        <span class="stat-label">字符数</span>
+                        <span class="stat-label">字符总数</span>
                     </div>
                     <div class="stat-box">
                         <span class="stat-val" id="stat-words">0</span>
-                        <span class="stat-label">单词数</span>
+                        <span class="stat-label">英文单词数</span>
                     </div>
                 </div>
                 
                 <div class="form-group">
-                    <label for="output-text">处理后输出：</label>
-                    <textarea id="output-text" class="custom-textarea readonly-textarea" readonly placeholder="等待输入并转换..."></textarea>
+                    <label for="output-text">转换处理结果：</label>
+                    <textarea id="output-text" class="custom-textarea readonly-textarea" readonly placeholder="等待处理输出..."></textarea>
                 </div>
             </div>
 
             <!-- Full Width Bottom Card: Backend API Test -->
             <div class="workspace-card full-width" id="card-backend-action">
-                <h2>2. 后端服务联调 (API)</h2>
-                <p class="section-desc">点击下方按钮与独立的后端 API (`/api/hello`) 通信，以验证跨域配置与后端可用性。</p>
+                <h2>联机实用工具演示</h2>
+                <p class="section-desc">此小模块可以通过安全的本底通道，测试与后端 Java 云端服务的快速联机通信。</p>
                 
                 <div class="api-test-area">
                     <div class="form-group inline-group">
-                        <input type="text" id="api-param" class="custom-input" placeholder="输入参数，如您的名字..." value="Antigravity">
+                        <input type="text" id="api-param" class="custom-input" placeholder="输入您的昵称..." value="测试用户">
                         <button type="button" class="btn btn-accent" id="btn-api-test">
-                            <span class="btn-spinner" id="api-spinner"></span> 联调后端接口
+                            <span class="btn-spinner" id="api-spinner"></span> 测试服务器联机
                         </button>
                     </div>
                     
                     <div class="api-response-wrapper">
-                        <label>后端响应返回：</label>
-                        <pre id="api-response-output" class="api-response-code">等待点击“联调后端接口”按钮测试...</pre>
+                        <label>联机反馈详情：</label>
+                        <pre id="api-response-output" class="api-response-code">等待点击测试“测试服务器联机”按钮...</pre>
                     </div>
                 </div>
             </div>
@@ -104,8 +104,8 @@
     <!-- Isolated Footer -->
     <footer>
         <div class="container footer-content">
-            <p>© 2026 演示工具 - 超级工具箱隔离子模块.</p>
-            <p>该子模块独立打包，互不依赖，为 SEO 完美赋能。</p>
+            <p>© 2026 字数统计工具 - 超级工具箱安全离线小组件.</p>
+            <p>100% 本地运算，全心全意保护您的隐私数据。</p>
         </div>
     </footer>
 
