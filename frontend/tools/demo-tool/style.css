@@ -1,45 +1,52 @@
-/* Custom Isolated Styles for Demo Tool */
+/* Custom Isolated Styles for Demo Tool (Intrinsic Responsive Design) */
 
 .workspace-container {
-    padding: 3rem 0 6rem 0;
+    padding: clamp(2rem, 5vw, 3.5rem) 0 6rem 0;
 }
 
 .tool-intro {
-    margin-bottom: 2.5rem;
+    margin-bottom: clamp(1.5rem, 4vw, 2.5rem);
 }
 
 .tool-intro h1 {
     font-family: var(--font-heading);
-    font-size: 2.5rem;
+    font-size: clamp(2rem, 5vw, 2.5rem);
     font-weight: 800;
     margin-bottom: 0.5rem;
-    background: linear-gradient(135deg, #ffffff 50%, hsl(var(--accent-blue)) 100%);
+    color: hsl(var(--text-primary));
+    background: linear-gradient(135deg, hsl(var(--text-primary)) 50%, hsl(var(--accent-blue)) 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
 }
 
 .tool-intro p {
     color: hsl(var(--text-secondary));
-    font-size: 1.1rem;
+    font-size: clamp(1rem, 2.5vw, 1.1rem);
 }
 
-/* Workspace Layout Grid */
+/* Intrinsic Responsive Grid Layout (ZERO @media queries, wraps naturally when column width < 420px) */
 .workspace-grid {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 2rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
+    gap: clamp(1.25rem, 3vw, 2rem);
 }
 
 .workspace-card {
-    background: rgba(22, 28, 45, 0.4);
-    border: 1px solid hsl(var(--card-border));
-    border-radius: 20px;
-    padding: 2.5rem;
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    background: rgba(255, 255, 255, 0.75);
+    border: 1px solid rgba(255, 255, 255, 0.85);
+    border-radius: 24px;
+    padding: clamp(1.5rem, 4vw, 2.5rem);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    box-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.03),
+                0 1px 3px rgba(0, 0, 0, 0.01);
     display: flex;
     flex-direction: column;
+    transition: var(--transition-smooth);
+}
+
+.workspace-card:hover {
+    box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.05);
 }
 
 .workspace-card.full-width {
@@ -48,7 +55,7 @@
 
 .workspace-card h2 {
     font-family: var(--font-heading);
-    font-size: 1.5rem;
+    font-size: clamp(1.25rem, 3vw, 1.5rem);
     font-weight: 700;
     margin-bottom: 0.5rem;
     color: hsl(var(--text-primary));
@@ -79,38 +86,45 @@
     width: 100%;
     height: 180px;
     padding: 1rem;
-    background: rgba(10, 12, 18, 0.6);
+    background: #ffffff;
     border: 1px solid hsl(var(--card-border));
-    border-radius: 12px;
+    border-radius: 14px;
     color: hsl(var(--text-primary));
     font-family: var(--font-body);
     font-size: 1rem;
     resize: vertical;
     outline: none;
     transition: var(--transition-smooth);
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.01);
 }
 
 .custom-textarea:focus {
     border-color: hsl(var(--accent-blue));
-    box-shadow: 0 0 15px var(--glow-blue);
-    background: rgba(10, 12, 18, 0.8);
+    box-shadow: 0 0 0 4px hsl(var(--accent-blue) / 0.1);
+    background: #ffffff;
 }
 
 .readonly-textarea {
-    background: rgba(10, 12, 18, 0.3);
+    background: #f7f9fa;
     cursor: not-allowed;
 }
 
-/* Custom Buttons with Micro-animations */
+/* Dynamic Flexbox Action bar (wraps naturally, buttons grow automatically when needed) */
 .actions {
     display: flex;
     gap: 1rem;
+    flex-wrap: wrap;
     margin-top: auto;
 }
 
+.actions > * {
+    flex: 1 1 auto; /* Allows buttons to stretch to fill lines on mobile */
+    min-width: 120px;
+}
+
 .btn {
-    padding: 0.75rem 1.5rem;
-    border-radius: 10px;
+    padding: 0.75rem 1.6rem;
+    border-radius: 12px;
     font-family: var(--font-body);
     font-size: 1rem;
     font-weight: 600;
@@ -120,76 +134,81 @@
     align-items: center;
     justify-content: center;
     gap: 0.5rem;
+    letter-spacing: -0.01em;
 }
 
 .btn-primary {
     background: linear-gradient(135deg, hsl(var(--accent-blue)), hsl(var(--accent-purple)));
-    color: #fff;
+    color: #ffffff;
     border: none;
-    box-shadow: 0 4px 15px rgba(59, 130, 246, 0.25);
+    box-shadow: 0 4px 14px rgba(59, 130, 246, 0.25);
 }
 
 .btn-primary:hover {
     transform: translateY(-2px);
-    box-shadow: 0 6px 20px rgba(59, 130, 246, 0.4), 0 0 15px var(--glow-blue);
+    box-shadow: 0 6px 20px rgba(59, 130, 246, 0.35);
 }
 
 .btn-outline {
-    background: transparent;
+    background: #ffffff;
     color: hsl(var(--text-secondary));
     border: 1px solid hsl(var(--card-border));
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.01);
 }
 
 .btn-outline:hover {
-    background: hsl(var(--card-border) / 0.5);
+    background: #fafafa;
     color: hsl(var(--text-primary));
     border-color: hsl(var(--text-muted));
 }
 
 .btn-accent {
     background: linear-gradient(135deg, hsl(var(--accent-teal)), hsl(var(--accent-blue)));
-    color: #fff;
+    color: #ffffff;
     border: none;
-    box-shadow: 0 4px 15px rgba(20, 184, 166, 0.25);
+    box-shadow: 0 4px 14px rgba(20, 184, 166, 0.2);
 }
 
 .btn-accent:hover {
     transform: translateY(-2px);
-    box-shadow: 0 6px 20px rgba(20, 184, 166, 0.4);
+    box-shadow: 0 6px 20px rgba(20, 184, 166, 0.3);
 }
 
-/* Statistics Display */
+/* Statistics Display Card (Flex wrapping naturally) */
 .stats-row {
     display: flex;
     gap: 1.5rem;
+    flex-wrap: wrap;
     margin-bottom: 1.5rem;
 }
 
 .stat-box {
-    flex: 1;
-    background: rgba(10, 12, 18, 0.5);
-    border: 1px solid hsl(var(--card-border));
-    border-radius: 12px;
-    padding: 1rem;
+    flex: 1 1 140px; /* Wraps statistics side-by-side or stacked based on space */
+    background: #ffffff;
+    border: 1px solid hsl(var(--card-border) / 0.8);
+    border-radius: 16px;
+    padding: 1rem 1.25rem;
     text-align: center;
     display: flex;
     flex-direction: column;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.01);
 }
 
 .stat-val {
     font-family: var(--font-heading);
-    font-size: 2rem;
+    font-size: clamp(1.8rem, 4vw, 2.2rem);
     font-weight: 800;
     color: hsl(var(--accent-blue));
+    letter-spacing: -0.02em;
 }
 
 .stat-label {
     font-size: 0.8rem;
     color: hsl(var(--text-muted));
-    font-weight: 500;
+    font-weight: 600;
     text-transform: uppercase;
     letter-spacing: 0.05em;
-    margin-top: 0.25rem;
+    margin-top: 0.15rem;
 }
 
 /* Backend Testing Layout */
@@ -199,19 +218,21 @@
     gap: 1.5rem;
 }
 
+/* Intrinsic input bar - wraps and stacks perfectly */
 .inline-group {
     display: flex;
     flex-direction: row;
+    flex-wrap: wrap;
     gap: 1rem;
     margin-bottom: 0;
 }
 
 .custom-input {
-    flex: 1;
-    background: rgba(10, 12, 18, 0.6);
+    flex: 1 1 240px; /* Stretches and takes space, wraps below button when < 240px */
+    background: #ffffff;
     border: 1px solid hsl(var(--card-border));
-    border-radius: 10px;
-    padding: 0.75rem 1rem;
+    border-radius: 12px;
+    padding: 0.75rem 1.1rem;
     color: hsl(var(--text-primary));
     outline: none;
     font-size: 1rem;
@@ -220,7 +241,12 @@
 
 .custom-input:focus {
     border-color: hsl(var(--accent-teal));
-    background: rgba(10, 12, 18, 0.85);
+    box-shadow: 0 0 0 4px hsl(var(--accent-teal) / 0.08);
+}
+
+.api-test-area .btn {
+    flex: 1 1 auto;
+    min-width: 160px;
 }
 
 .api-response-wrapper {
@@ -235,17 +261,19 @@
     color: hsl(var(--text-secondary));
 }
 
+/* High Contrast Dark Code Block */
 .api-response-code {
-    background: #06080e;
-    border: 1px solid hsl(var(--card-border));
-    border-radius: 12px;
-    padding: 1.25rem;
-    color: hsl(var(--accent-teal));
+    background: #090d16;
+    border: 1px solid #141b2b;
+    border-radius: 16px;
+    padding: 1.5rem;
+    color: #2dd4bf;
     font-family: 'Courier New', Courier, monospace;
     font-size: 0.95rem;
     overflow-x: auto;
     white-space: pre-wrap;
     min-height: 80px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
 }
 
 /* Loading spinner */
@@ -261,17 +289,4 @@
 
 @keyframes spin {
     to { transform: rotate(360deg); }
-}
-
-/* Responsive adjustment */
-@media (max-width: 768px) {
-    .workspace-grid {
-        grid-template-columns: 1fr;
-    }
-    .inline-group {
-        flex-direction: column;
-    }
-    .btn {
-        width: 100%;
-    }
 }
